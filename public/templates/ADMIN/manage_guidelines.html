@@ -1,4 +1,44 @@
-<!DOCTYPE html><html><head><title>Guidelines</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"></head><body>
-<div class="container mt-4"><h2>Safety Guidelines</h2><a href="/admin_home">Back</a> <a href="/admin_add_guideline" class="btn btn-sm btn-primary">Add New</a>
-<ul>{% for g in guidelines %}<li>{{ g.title }}</li>{% endfor %}</ul>
-</div></body></html>
+{% extends "base_admin.html" %}
+
+{% block content %}
+<div class="card border-0 shadow-sm p-4" style="border-radius: 16px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0" style="font-family: 'Outfit', sans-serif;">
+            <i class="fas fa-book-medical text-warning me-2"></i> Safety Guidelines
+        </h2>
+        <div>
+            <a href="/admin_add_guideline" class="btn btn-primary me-2">
+                <i class="fas fa-plus me-1"></i> Add New
+            </a>
+            <a href="/admin_home" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-1"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <div class="list-group list-group-flush">
+        {% for g in guidelines %}
+        <div class="list-group-item list-group-item-action d-flex align-items-start py-3 border-bottom">
+            <i class="fas fa-file-alt text-muted fs-4 me-3 mt-1"></i>
+            <div class="w-100">
+                <div class="d-flex justify-content-between">
+                    <h5 class="mb-1 fw-bold">{{ g.title }}</h5>
+                    <small class="text-muted">{{ g.created_at|date:"M d, Y" }}</small>
+                </div>
+                <p class="mb-1 text-muted">{{ g.content|truncatewords:20 }}</p>
+                {% if g.document %}
+                <a href="{{ g.document.url }}" class="btn btn-sm btn-outline-info mt-2" target="_blank">
+                    <i class="fas fa-download me-1"></i> View Document
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center py-5 text-muted">
+            <i class="fas fa-folder-open fa-3x mb-3 text-light"></i>
+            <h5>No guidelines published yet.</h5>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

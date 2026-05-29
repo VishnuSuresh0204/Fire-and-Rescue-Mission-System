@@ -1,65 +1,374 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block content %}
-<div class="hero-section text-center py-5 mb-5 rounded-4 shadow-lg text-white" style="background: linear-gradient(135deg, #1e1b4b 0%, #7f1d1d 100%); position: relative; overflow: hidden; padding: 4rem 2rem;">
-    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.1; background: url('https://images.unsplash.com/photo-1599740831146-80a827db000c?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;"></div>
-    <div style="position: relative; z-index: 1;">
-        <span class="badge bg-danger mb-3 px-3 py-2 text-uppercase tracking-wider font-semibold" style="font-size: 0.85rem; border-radius: 50px; box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);">Emergency Response Portal</span>
-        <h1 class="display-4 fw-extrabold mb-3" style="font-family: 'Outfit', sans-serif;">Kerala Fire & Rescue Services</h1>
-        <p class="lead mx-auto mb-4" style="max-width: 700px; color: #cbd5e1; font-weight: 300;">
-            A centralized mission-critical platform for reporting incidents, dispatching rescue personnel, and tracking real-time emergency statuses.
-        </p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="/login/" class="btn btn-lg btn-light px-4 py-3 fw-bold text-dark shadow-sm border-0" style="border-radius: 10px; transition: transform 0.2s;">
-                <i class="fas fa-sign-in-alt me-2"></i> Access Dashboard
-            </a>
-            <a href="/register_citizen/" class="btn btn-lg btn-outline-light px-4 py-3 fw-bold shadow-sm" style="border-radius: 10px; border-width: 2px;">
-                <i class="fas fa-user-plus me-2"></i> Register as Citizen
-            </a>
-        </div>
-    </div>
-</div>
-
-<div class="row g-4 mb-5">
-    <div class="col-md-4">
-        <div class="card h-100 border-0 shadow-sm p-4 text-center hover-lift" style="border-radius: 16px;">
-            <div class="icon-wrapper bg-danger bg-opacity-10 text-danger rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
-                <i class="fas fa-phone-alt fa-2x"></i>
-            </div>
-            <h3 class="fw-bold mb-2">Report Emergency</h3>
-            <p class="text-muted small mb-3">Citizens can immediately report fires, accidents, floods, or collapses, upload photos, and pin the exact location.</p>
-            <a href="/register_citizen/" class="btn btn-outline-danger mt-auto w-100 fw-semibold" style="border-radius: 8px;">Create Citizen Account</a>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card h-100 border-0 shadow-sm p-4 text-center hover-lift" style="border-radius: 16px;">
-            <div class="icon-wrapper bg-warning bg-opacity-10 text-warning rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
-                <i class="fas fa-map-marked-alt fa-2x"></i>
-            </div>
-            <h3 class="fw-bold mb-2">Station Pinpoint</h3>
-            <p class="text-muted small mb-3">Find and locate nearby Fire & Rescue stations on an interactive map. Access direct contact details instantly.</p>
-            <a href="/register_rescue_center/" class="btn btn-outline-warning mt-auto w-100 fw-semibold" style="border-radius: 8px;">Register Rescue Center</a>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card h-100 border-0 shadow-sm p-4 text-center hover-lift" style="border-radius: 16px;">
-            <div class="icon-wrapper bg-success bg-opacity-10 text-success rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
-                <i class="fas fa-shield-halved fa-2x"></i>
-            </div>
-            <h3 class="fw-bold mb-2">Safety Guidelines</h3>
-            <p class="text-muted small mb-3">View and download safety protocols, guidelines, and preparedness plans approved by Kerala Fire & Rescue admin.</p>
-            <a href="/login/" class="btn btn-outline-success mt-auto w-100 fw-semibold" style="border-radius: 8px;">View Guidelines</a>
-        </div>
-    </div>
-</div>
-
+{% block extra_css %}
 <style>
-    .hover-lift {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* ── Hero ── */
+    .hero-section {
+        position: relative;
+        overflow: hidden;
+        padding: 5rem 2rem;
+        border-radius: 20px;
+        margin-bottom: 3rem;
+        background:
+            linear-gradient(135deg, rgba(30,27,75,0.85) 0%, rgba(127,29,29,0.85) 100%),
+            url("{% static 'images/home_bg.png' %}") center/cover no-repeat;
+        color: #fff;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
     }
-    .hover-lift:hover {
+
+    .hero-badge {
+        display: inline-block;
+        background: rgba(239,68,68,0.9);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 0.45rem 1.25rem;
+        border-radius: 50px;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 0 20px rgba(239,68,68,0.5);
+    }
+
+    .hero-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 1.25rem;
+        text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+
+    .hero-subtitle {
+        max-width: 640px;
+        margin: 0 auto 2.5rem;
+        font-size: 1.1rem;
+        color: #cbd5e1;
+        font-weight: 300;
+        line-height: 1.7;
+    }
+
+    .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #ffffff;
+        color: #1e1b4b;
+        padding: 0.85rem 2rem;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        border: 2px solid transparent;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-hero-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+        color: #1e1b4b;
+        text-decoration: none;
+    }
+
+    .btn-hero-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: transparent;
+        color: #fff;
+        padding: 0.85rem 2rem;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        border: 2px solid rgba(255,255,255,0.7);
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-hero-outline:hover {
+        background: rgba(255,255,255,0.1);
+        transform: translateY(-3px);
+        color: #fff;
+        text-decoration: none;
+    }
+
+    /* ── Stat strip ── */
+    .stat-strip {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+        margin-top: 3rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #fca5a5;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* ── Feature Cards ── */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .feature-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .feature-card.red::before   { background: linear-gradient(90deg, #dc2626, #f87171); }
+    .feature-card.amber::before { background: linear-gradient(90deg, #d97706, #fcd34d); }
+    .feature-card.green::before { background: linear-gradient(90deg, #16a34a, #4ade80); }
+
+    .feature-card:hover {
         transform: translateY(-8px);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.08) !important;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .feature-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        margin: 0 auto 1.25rem;
+    }
+
+    .feature-icon.red   { background: #fef2f2; color: #dc2626; }
+    .feature-icon.amber { background: #fffbeb; color: #d97706; }
+    .feature-icon.green { background: #f0fdf4; color: #16a34a; }
+
+    .feature-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: #111827;
+    }
+
+    .feature-text {
+        font-size: 0.9rem;
+        color: #6b7280;
+        line-height: 1.65;
+        margin-bottom: 1.5rem;
+    }
+
+    .feature-btn {
+        display: block;
+        padding: 0.7rem 1.25rem;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+        border: 2px solid;
+    }
+
+    .feature-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.1); text-decoration: none; }
+
+    .feature-btn.red   { color: #dc2626; border-color: #dc2626; }
+    .feature-btn.red:hover   { background: #dc2626; color: #fff; }
+    .feature-btn.amber { color: #d97706; border-color: #d97706; }
+    .feature-btn.amber:hover { background: #d97706; color: #fff; }
+    .feature-btn.green { color: #16a34a; border-color: #16a34a; }
+    .feature-btn.green:hover { background: #16a34a; color: #fff; }
+
+    /* ── How it works ── */
+    .steps-section {
+        background: #f8fafc;
+        border-radius: 20px;
+        padding: 3rem 2rem;
+        margin-bottom: 3rem;
+        border: 1px solid #e5e7eb;
+    }
+
+    .section-heading {
+        text-align: center;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #111827;
+        margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+        text-align: center;
+        color: #6b7280;
+        font-size: 0.95rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+    }
+
+    .step-item {
+        text-align: center;
+    }
+
+    .step-number {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #dc2626, #7f1d1d);
+        color: #fff;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        box-shadow: 0 4px 12px rgba(220,38,38,0.35);
+    }
+
+    .step-title {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+        color: #111827;
+    }
+
+    .step-text {
+        font-size: 0.85rem;
+        color: #6b7280;
+        line-height: 1.6;
     }
 </style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ── HERO ── -->
+<div class="hero-section text-center">
+    <span class="hero-badge"><i class="fas fa-shield-halved me-2"></i>Emergency Response Portal</span>
+    <h1 class="hero-title">Kerala Fire &amp; Rescue<br>Mission System</h1>
+    <p class="hero-subtitle">
+        A mission-critical platform for reporting incidents, dispatching rescue personnel, and tracking real-time emergency operations across Kerala.
+    </p>
+    <div class="hero-buttons">
+        <a href="/login/" class="btn-hero-primary">
+            <i class="fas fa-sign-in-alt"></i> Access Dashboard
+        </a>
+        <a href="/register_citizen/" class="btn-hero-outline">
+            <i class="fas fa-user-plus"></i> Register as Citizen
+        </a>
+    </div>
+    <div class="stat-strip">
+        <div class="stat-item">
+            <div class="stat-value">14</div>
+            <div class="stat-label">Districts Covered</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label">Emergency Response</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">100+</div>
+            <div class="stat-label">Rescue Centers</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">&lt;5 min</div>
+            <div class="stat-label">Avg. Response Time</div>
+        </div>
+    </div>
+</div>
+
+<!-- ── FEATURE CARDS ── -->
+<div class="features-grid">
+    <div class="feature-card red">
+        <div class="feature-icon red"><i class="fas fa-phone-alt"></i></div>
+        <div class="feature-title">Report Emergency</div>
+        <p class="feature-text">Instantly report fires, road accidents, floods, or building collapses. Upload photos and pin your exact GPS location for faster dispatch.</p>
+        <a href="/register_citizen/" class="feature-btn red">Create Citizen Account</a>
+    </div>
+    <div class="feature-card amber">
+        <div class="feature-icon amber"><i class="fas fa-map-marked-alt"></i></div>
+        <div class="feature-title">Station Locator</div>
+        <p class="feature-text">Find the nearest Fire &amp; Rescue station on an interactive map. Access direct contact details and real-time availability instantly.</p>
+        <a href="/register_rescue_center/" class="feature-btn amber">Register Rescue Center</a>
+    </div>
+    <div class="feature-card green">
+        <div class="feature-icon green"><i class="fas fa-shield-halved"></i></div>
+        <div class="feature-title">Safety Guidelines</div>
+        <p class="feature-text">Browse and download safety protocols, preparedness plans, and guidelines approved by Kerala Fire &amp; Rescue administration.</p>
+        <a href="/login/" class="feature-btn green">View Guidelines</a>
+    </div>
+</div>
+
+<!-- ── HOW IT WORKS ── -->
+<div class="steps-section">
+    <h2 class="section-heading">How It Works</h2>
+    <p class="section-sub">Three simple steps to get help when you need it most</p>
+    <div class="steps-grid">
+        <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-title">Register</div>
+            <p class="step-text">Create a citizen account with your district and contact details.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-title">Report Incident</div>
+            <p class="step-text">Submit an emergency report with photos, location, and severity.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-title">Track Response</div>
+            <p class="step-text">Monitor your report status as rescue teams are dispatched.</p>
+        </div>
+        <div class="step-item">
+            <div class="step-number">4</div>
+            <div class="step-title">Stay Safe</div>
+            <p class="step-text">Receive notifications and safety updates from rescue centers.</p>
+        </div>
+    </div>
+</div>
+
 {% endblock %}
