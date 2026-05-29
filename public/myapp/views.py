@@ -148,6 +148,17 @@ def center_update_report(request, report_id):
         return redirect('/center_view_reports')
     return render(request, 'CENTER/update_report.html', {'report': report, 'center': rc, 'teams': teams})
 
+def center_manage_teams(request):
+    rc = RescueCenter.objects.get(loginid_id=request.session["lid"])
+    if request.method == "POST":
+        name = request.POST.get("name")
+        members = request.POST.get("members")
+        RescueTeam.objects.create(rescue_center=rc, name=name, members=members)
+        messages.success(request, "Rescue Team created successfully!")
+        return redirect('/center_manage_teams')
+    teams = RescueTeam.objects.filter(rescue_center=rc).order_by('-id')
+    return render(request, 'CENTER/manage_teams.html', {'teams': teams, 'center': rc})
+
 # ================= CITIZEN VIEWS =================
 
 def citizen_home(request):

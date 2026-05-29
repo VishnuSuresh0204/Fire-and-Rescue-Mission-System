@@ -26,6 +26,7 @@ urlpatterns = [
     path('center_home/', views.center_home, name='center_home'),
     path('center_view_reports/', views.center_view_reports, name='center_view_reports'),
     path('center_update_report/<int:report_id>/', views.center_update_report, name='center_update_report'),
+    path('center_manage_teams/', views.center_manage_teams, name='center_manage_teams'),
 
     # Citizen URLs
     path('citizen_home/', views.citizen_home, name='citizen_home'),
