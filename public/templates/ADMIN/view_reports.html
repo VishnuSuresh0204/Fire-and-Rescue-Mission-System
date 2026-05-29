@@ -1,49 +1,49 @@
 {% extends "base_admin.html" %}
 
 {% block content %}
-<div class="card border-0 shadow-sm p-4" style="border-radius: 16px;">
+<div class="content-card">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold mb-0" style="font-family: 'Outfit', sans-serif;">
-            <i class="fas fa-clipboard-list text-danger me-2"></i> All Emergency Reports
+        <h2 class="page-title mb-0" style="font-size:1.5rem;">
+            <i class="fas fa-clipboard-list me-2 text-danger"></i> MASTER INCIDENT LOG
         </h2>
-        <a href="/admin_home" class="btn btn-outline-secondary">
-            <i class="fas fa-arrow-left me-1"></i> Back
+        <a href="/admin_home" class="btn btn-outline-primary btn-sm">
+            <i class="fas fa-arrow-left me-1"></i> Return
         </a>
     </div>
 
     <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead class="table-light">
+        <table class="table align-middle">
+            <thead>
                 <tr>
-                    <th>Category</th>
-                    <th>Citizen</th>
-                    <th>Status</th>
+                    <th>Report Category</th>
+                    <th>Citizen Origin</th>
+                    <th>System Status</th>
                 </tr>
             </thead>
             <tbody>
                 {% for r in reports %}
                 <tr>
-                    <td class="fw-semibold">
-                        <i class="fas fa-exclamation-circle text-danger me-2"></i>{{ r.category.name }}
+                    <td class="fw-semibold text-main">
+                        <i class="fas fa-circle-exclamation text-danger me-2"></i>{{ r.category.name }}
                     </td>
-                    <td>{{ r.citizen.name }}</td>
+                    <td class="text-muted">{{ r.citizen.name }}</td>
                     <td>
                         {% if r.status == 'Pending' %}
-                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2">Pending</span>
+                            <span class="badge bg-warning">PENDING</span>
                         {% elif r.status == 'Resolved' %}
-                            <span class="badge bg-success rounded-pill px-3 py-2">Resolved</span>
+                            <span class="badge bg-success">RESOLVED</span>
                         {% elif r.status == 'In Progress' %}
-                            <span class="badge bg-info rounded-pill px-3 py-2">In Progress</span>
+                            <span class="badge bg-info">IN PROGRESS</span>
                         {% elif r.status == 'Assigned' %}
-                            <span class="badge bg-primary rounded-pill px-3 py-2">Assigned</span>
+                            <span class="badge bg-primary">ASSIGNED</span>
                         {% else %}
-                            <span class="badge bg-secondary rounded-pill px-3 py-2">{{ r.status }}</span>
+                            <span class="badge bg-secondary">{{ r.status|upper }}</span>
                         {% endif %}
                     </td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="3" class="text-center text-muted py-4">No emergency reports found.</td>
+                    <td colspan="3" class="text-center py-5 text-muted">No incident reports recorded.</td>
                 </tr>
                 {% endfor %}
             </tbody>
