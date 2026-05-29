@@ -1,13 +1,4 @@
 from django.contrib import admin
-from .models import *
+from .models import RescueTeam
 
-admin.site.register(Login)
-admin.site.register(District)
-admin.site.register(Citizen)
-admin.site.register(Staff)
-admin.site.register(Volunteer)
-admin.site.register(ResourceCategory)
-admin.site.register(ResourceStock)
-admin.site.register(UserResourceRequest)
-admin.site.register(ResourceDistribution)
-admin.site.register(Notification)
+admin.site.register(RescueTeam)
