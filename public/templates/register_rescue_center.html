@@ -4,105 +4,229 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-    #map {
-        height: 450px;
-        width: 100%;
-        border-radius: 12px;
-        border: 2px solid var(--border);
-        box-shadow: var(--shadow-sm);
+    .reg-wrapper { padding: 1.5rem 0 3rem; }
+
+    .reg-card {
+        background: rgba(5,13,26,0.88);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(0,212,255,0.18);
+        border-radius: 24px;
+        padding: 2.5rem;
+        box-shadow: 0 0 60px rgba(0,212,255,0.07), 0 30px 80px rgba(0,0,0,0.5);
+        position: relative;
+        overflow: hidden;
+        height: 100%;
+        animation: fadeUp 0.5s ease;
     }
+    .reg-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #ef4444, transparent);
+    }
+
+    .reg-icon {
+        width: 65px; height: 65px;
+        border-radius: 50%;
+        margin-bottom: 1.2rem;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(239,68,68,0.1);
+        border: 2px solid rgba(239,68,68,0.4);
+        font-size: 1.7rem;
+        color: #f87171;
+        box-shadow: 0 0 28px rgba(239,68,68,0.3);
+    }
+
+    .reg-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 1.5px;
+        margin-bottom: 0.3rem;
+    }
+    .reg-subtitle { color: rgba(100,116,139,0.85); font-size: 0.85rem; margin-bottom: 0; }
+
+    .field-label {
+        display: block;
+        font-size: 0.73rem;
+        font-weight: 700;
+        color: #00d4ff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.4rem;
+    }
+    .field-input, .field-select, .field-textarea {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: rgba(0,0,0,0.45);
+        border: 1px solid rgba(0,212,255,0.18);
+        border-radius: 10px;
+        color: #e2e8f0;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.92rem;
+        outline: none;
+        transition: all 0.25s ease;
+    }
+    .field-input::placeholder, .field-textarea::placeholder { color: rgba(100,116,139,0.55); }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+        border-color: #00d4ff;
+        background: rgba(0,212,255,0.03);
+        box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+    }
+    .field-select option { background: #0a1628; }
+    .field-textarea { resize: vertical; min-height: 80px; }
+
+    .btn-reg-submit {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #ef4444, #b91c1c);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        cursor: pointer;
+        box-shadow: 0 0 24px rgba(239,68,68,0.4);
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+    }
+    .btn-reg-submit:hover {
+        box-shadow: 0 0 40px rgba(239,68,68,0.6);
+        transform: translateY(-2px);
+    }
+
+    #map {
+        height: 380px;
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(0,212,255,0.2);
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    /* Make leaflet dark-compatible */
+    .leaflet-container { background: #0a1628 !important; }
+
+    .coord-display {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.75rem;
+        padding: 0.85rem 1.2rem;
+        background: rgba(0,0,0,0.4);
+        border: 1px solid rgba(0,212,255,0.15);
+        border-radius: 10px;
+        font-size: 0.82rem;
+        color: rgba(100,116,139,0.9);
+    }
+    .coord-display strong { color: var(--neon-cyan, #00d4ff); }
+    .coord-display span { color: #e2e8f0; }
+
+    .map-header { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700; color: #fff; letter-spacing: 1px; margin-bottom: 0.4rem; }
+    .map-hint { color: rgba(100,116,139,0.75); font-size: 0.83rem; margin-bottom: 1rem; }
+
+    .auth-footer-link { text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: rgba(100,116,139,0.8); }
+    .auth-footer-link a { color: #00d4ff; text-decoration: none; font-weight: 600; }
+    .auth-footer-link a:hover { text-shadow: 0 0 10px rgba(0,212,255,0.5); }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="row g-4">
-    <div class="col-lg-6">
-        <div class="card border-0 shadow-lg p-4" style="border-radius: 16px; height: 100%;">
-            <div class="mb-4">
-                <div class="icon-wrapper bg-danger bg-opacity-10 text-danger rounded-circle mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
-                    <i class="fas fa-fire-extinguisher fa-lg"></i>
+<div class="reg-wrapper">
+    <div class="row g-4 align-items-stretch">
+        <!-- Form Card -->
+        <div class="col-lg-6">
+            <div class="reg-card">
+                <div class="reg-icon"><i class="fas fa-fire-extinguisher"></i></div>
+                <h1 class="reg-title">RESCUE CENTER REGISTRATION</h1>
+                <p class="reg-subtitle mb-4">Register a fire station or rescue center to dispatch personnel and resolve emergencies</p>
+
+                <form method="post" action="">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="field-label"><i class="fas fa-building-shield me-1"></i> Center / Station Name</label>
+                        <input type="text" name="name" class="field-input" placeholder="e.g. Ernakulam Fire Station" required>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="field-label"><i class="fas fa-at me-1"></i> Username</label>
+                            <input type="text" name="username" class="field-input" placeholder="Choose username" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="field-label"><i class="fas fa-key me-1"></i> Password</label>
+                            <input type="password" name="password" class="field-input" placeholder="Create password" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="field-label"><i class="fas fa-envelope me-1"></i> Email Address</label>
+                            <input type="email" name="email" class="field-input" placeholder="station@kerala.gov.in" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="field-label"><i class="fas fa-phone me-1"></i> Emergency Contact</label>
+                            <input type="text" name="phone" class="field-input" placeholder="Emergency line number" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="field-label"><i class="fas fa-map-pin me-1"></i> District</label>
+                        <select name="district" class="field-select" required>
+                            {% for d in districts %}
+                                <option value="{{ d.id }}">{{ d.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="field-label"><i class="fas fa-location-dot me-1"></i> Station Address</label>
+                        <textarea name="address" class="field-textarea" placeholder="Complete physical address of the center..." required></textarea>
+                    </div>
+
+                    <input type="hidden" name="latitude" id="lat">
+                    <input type="hidden" name="longitude" id="lon">
+
+                    <button type="submit" class="btn-reg-submit">
+                        <i class="fas fa-plus-circle me-2"></i> REGISTER STATION
+                    </button>
+                </form>
+
+                <div class="auth-footer-link">
+                    Already registered? <a href="/login/">Sign In</a>
                 </div>
-                <h2 class="fw-bold mb-1" style="font-family: 'Outfit', sans-serif;">Rescue Center Registration</h2>
-                <p class="text-muted small">Register a Fire Station or Rescue Center to dispatch personnel and resolve emergencies.</p>
             </div>
-            
-            <form method="post" action="">
-                {% csrf_token %}
-                
-                <div class="mb-3">
-                    <label for="name" class="form-label fw-semibold text-muted mb-1">Center/Station Name</label>
-                    <input type="text" name="name" id="name" class="form-control" placeholder="e.g. Ernakulam Fire Station" required>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label for="username" class="form-label fw-semibold text-muted mb-1">Username</label>
-                        <input type="text" name="username" id="username" class="form-control" placeholder="Choose username" required>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="password" class="form-label fw-semibold text-muted mb-1">Password</label>
-                        <input type="password" name="password" id="password" class="form-control" placeholder="Create password" required>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label for="email" class="form-label fw-semibold text-muted mb-1">Email Address</label>
-                        <input type="email" name="email" id="email" class="form-control" placeholder="station@kerala.gov.in" required>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="phone" class="form-label fw-semibold text-muted mb-1">Phone Number</label>
-                        <input type="text" name="phone" id="phone" class="form-control" placeholder="Enter emergency contact number" required>
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="district" class="form-label fw-semibold text-muted mb-1">District</label>
-                    <select name="district" id="district" class="form-select" required style="padding: 0.85rem 1.15rem; border-radius: 10px; border: 1.5px solid #cbd5e1; background-color: #f8fafc;">
-                        {% for d in districts %}
-                            <option value="{{ d.id }}">{{ d.name }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-
-                <div class="mb-3">
-                    <label for="address" class="form-label fw-semibold text-muted mb-1">Station Address</label>
-                    <textarea name="address" id="address" class="form-control" rows="2" placeholder="Enter complete physical address" required></textarea>
-                </div>
-
-                <input type="hidden" name="latitude" id="lat">
-                <input type="hidden" name="longitude" id="lon">
-
-                <button type="submit" class="btn btn-danger w-100 py-3 fw-bold mt-2" style="border-radius: 10px;">
-                    Register Station <i class="fas fa-plus-circle ms-2"></i>
-                </button>
-            </form>
         </div>
-    </div>
 
-    <div class="col-lg-6">
-        <div class="card border-0 shadow-lg p-4" style="border-radius: 16px; height: 100%;">
-            <h4 class="fw-bold mb-2" style="font-family: 'Outfit', sans-serif;"><i class="fas fa-map-marker-alt text-danger me-2"></i> Pin Station Location</h4>
-            <p class="text-muted small mb-3">Click on the map to pinpoint the exact location of this Rescue Center. Coordinates will automatically update.</p>
-            <div id="map"></div>
-            <div class="mt-3 bg-light p-3 rounded-3 border d-flex justify-content-between text-muted small">
-                <div><strong>Latitude:</strong> <span id="lbl-lat">Not set</span></div>
-                <div><strong>Longitude:</strong> <span id="lbl-lon">Not set</span></div>
+        <!-- Map Card -->
+        <div class="col-lg-6">
+            <div class="reg-card">
+                <p class="map-header"><i class="fas fa-satellite-dish me-2" style="color:#00d4ff;"></i> PIN STATION LOCATION</p>
+                <p class="map-hint">Click on the map to set the exact GPS coordinates of this rescue center. Coordinates auto-populate on selection.</p>
+                <div id="map"></div>
+                <div class="coord-display">
+                    <div><strong>LAT:</strong> &nbsp;<span id="lbl-lat">Not set</span></div>
+                    <div><strong>LON:</strong> &nbsp;<span id="lbl-lon">Not set</span></div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-var map = L.map('map').setView([10.8505, 76.2711], 7); // Kerala center
+var map = L.map('map').setView([10.8505, 76.2711], 7);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
 
 var marker;
 map.on('click', function(e) {
-    if(marker) map.removeLayer(marker);
-    marker = L.marker(e.latlng).addTo(map);
+    if (marker) map.removeLayer(marker);
+    marker = L.marker(e.latlng).addTo(map)
+        .bindPopup('<b style="font-size:0.85rem">📍 Station Location Set</b>').openPopup();
     document.getElementById('lat').value = e.latlng.lat;
     document.getElementById('lon').value = e.latlng.lng;
     document.getElementById('lbl-lat').textContent = e.latlng.lat.toFixed(6);
