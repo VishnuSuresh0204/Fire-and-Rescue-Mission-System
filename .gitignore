@@ -1,33 +1,9 @@
-# Python
-*.py[cod]
-__pycache__/
-*.so
-*.egg
-*.egg-info/
-.eggs/
-*.pyd
-
-# Virtual environment
 venv/
-
-# Django
-*.log
-*.pot
 *.pyc
-*.pyo
-*.pyd
-db.sqlite3
-db.sqlite3-journal
-/public/media/
+__pycache__/
+*.sqlite3
+public/db.sqlite3
 public/media/
-
-# VS Code
-.vscode/
-
-# Environment variables
-.env
-.env.*
-
-# System files
+*.log
+*.env
 .DS_Store
-Thumbs.db
