@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><title>Add Guideline</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"></head><body>
+<div class="container mt-4"><h2>Add Guideline</h2><a href="/admin_manage_guidelines">Back</a>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+Title: <input type="text" name="title" class="form-control mb-2" required>
+Content: <textarea name="content" class="form-control mb-2"></textarea>
+Document: <input type="file" name="document" class="form-control mb-2">
+<button class="btn btn-primary">Add</button>
+</form></div></body></html>

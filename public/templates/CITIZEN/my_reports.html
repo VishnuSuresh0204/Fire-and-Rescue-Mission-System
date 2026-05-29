@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0" style="font-family: 'Outfit', sans-serif;"><i class="fas fa-list-check text-danger me-2"></i> My Emergency Reports</h2>
+    <a href="/citizen_home/" class="btn btn-outline-secondary btn-sm" style="border-radius: 8px;">
+        <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+    </a>
+</div>
+
+{% if reports %}
+<div class="row g-3">
+    {% for r in reports %}
+    <div class="col-12">
+        <div class="card border-0 shadow-sm p-4 hover-lift" style="border-radius: 14px;">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                <div>
+                    <span class="badge 
+                        {% if r.severity == 'Critical' %}bg-danger
+                        {% elif r.severity == 'High' %}bg-warning text-dark
+                        {% elif r.severity == 'Medium' %}bg-info text-dark
+                        {% else %}bg-secondary{% endif %} mb-2">
+                        {{ r.severity }} Severity
+                    </span>
+                    <h3 class="fw-bold mb-1" style="font-size: 1.25rem;">{{ r.category.name }}</h3>
+                    <p class="text-muted small mb-0"><i class="far fa-calendar-alt me-1"></i> Reported on: <strong>{{ r.reported_at|date:"F d, Y h:i A" }}</strong></p>
+                </div>
+                <div>
+                    <span class="badge py-2 px-3 
+                        {% if r.status == 'Pending' %}badge-pending
+                        {% elif r.status == 'Assigned' %}badge-info
+                        {% elif r.status == 'In Progress' %}badge-warning text-dark
+                        {% elif r.status == 'Resolved' %}badge-success
+                        {% else %}badge-danger{% endif %}" style="font-size: 0.85rem;">
+                        <i class="fas {% if r.status == 'Pending' %}fa-hourglass-start{% elif r.status == 'Assigned' %}fa-user-shield{% elif r.status == 'In Progress' %}fa-truck-medical{% elif r.status == 'Resolved' %}fa-circle-check{% else %}fa-circle-xmark{% endif %} me-1"></i>
+                        {{ r.status }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <div class="bg-light p-3 rounded-3 mb-2">
+                        <strong class="small text-muted d-block mb-1">Description:</strong>
+                        <p class="small mb-0 text-dark">{{ r.description }}</p>
+                    </div>
+                    <div class="bg-light p-3 rounded-3">
+                        <strong class="small text-muted d-block mb-1"><i class="fas fa-map-marker-alt me-1 text-danger"></i> Incident Location:</strong>
+                        <p class="small mb-0 text-dark">{{ r.location_details }}</p>
+                        {% if r.latitude and r.longitude %}
+                        <span class="text-muted xx-small d-block mt-1">Coordinates: {{ r.latitude }}, {{ r.longitude }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end d-flex flex-column justify-content-between">
+                    {% if r.supporting_image %}
+                    <div class="mb-2">
+                        <img src="{{ r.supporting_image.url }}" class="img-thumbnail rounded-3" style="max-height: 120px; object-fit: cover;" alt="Incident Photo">
+                    </div>
+                    {% else %}
+                    <div class="mb-2 bg-light rounded-3 d-flex align-items-center justify-content-center border" style="height: 120px;">
+                        <span class="text-muted small"><i class="fas fa-image fa-2x d-block mb-1 text-center"></i> No image attached</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card border-0 shadow-sm p-5 text-center" style="border-radius: 16px;">
+    <div class="icon-wrapper bg-light text-muted rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+        <i class="fas fa-clipboard-list fa-2x"></i>
+    </div>
+    <h3 class="fw-bold mb-1">No Emergency Reports</h3>
+    <p class="text-muted small mb-4">You have not submitted any emergency reports yet.</p>
+    <a href="/citizen_report_emergency/" class="btn btn-danger px-4 py-2 fw-semibold mx-auto" style="border-radius: 8px;">
+        Report an Incident
+    </a>
+</div>
+{% endif %}
+
+<style>
+    .hover-lift {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.05) !important;
+    }
+    .xx-small {
+        font-size: 0.75rem;
+    }
+</style>
+{% endblock %}

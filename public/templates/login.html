@@ -1,36 +1,38 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+
 {% block content %}
-<div style="max-width: 450px; margin: 4rem auto;">
-    <div class="card">
-        <div class="text-center mb-4">
-            <div style="width: 64px; height: 64px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem;">
-                <i class="fas fa-lock"></i>
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-lg p-4" style="border-radius: 16px;">
+            <div class="text-center mb-4">
+                <div class="icon-wrapper bg-danger bg-opacity-10 text-danger rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                    <i class="fas fa-lock fa-lg"></i>
+                </div>
+                <h2 class="fw-bold mb-1" style="font-family: 'Outfit', sans-serif;">Welcome Back</h2>
+                <p class="text-muted small">Sign in to access your portal</p>
             </div>
-            <h2 class="form-title" style="border: none; padding: 0;">Sign In</h2>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Access your district officer or user portal</p>
-        </div>
-
-        <form method="POST">
-            {% csrf_token %}
-            <div class="form-group">
-                <label>Username</label>
-                <input type="text" name="username" class="form-control" required placeholder="Enter your username">
+            
+            <form method="post" action="">
+                {% csrf_token %}
+                <div class="form-group mb-3">
+                    <label for="username" class="form-label fw-semibold text-muted mb-1"><i class="fas fa-user me-2"></i>Username</label>
+                    <input type="text" name="username" id="username" class="form-control" placeholder="Enter username" required style="border-radius: 10px;">
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label for="password" class="form-label fw-semibold text-muted mb-1"><i class="fas fa-key me-2"></i>Password</label>
+                    <input type="password" name="password" id="password" class="form-control" placeholder="Enter password" required style="border-radius: 10px;">
+                </div>
+                
+                <button type="submit" class="btn btn-danger w-100 py-3 fw-bold mb-3" style="border-radius: 10px;">
+                    Sign In <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </form>
+            
+            <div class="text-center mt-3">
+                <span class="text-muted small">Don't have an account? </span>
+                <a href="/register_citizen/" class="text-danger fw-semibold small text-decoration-none">Register as Citizen</a>
             </div>
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" name="password" class="form-control" required placeholder="Enter your password">
-            </div>
-            <button type="submit" class="btn-submit">
-                <i class="fas fa-right-to-bracket"></i> Sign In to Dashboard
-            </button>
-        </form>
-
-        <div class="text-center mt-4" style="margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
-            <p style="font-size: 0.85rem; color: var(--text-muted);">
-                Don't have an account? <br>
-                <a href="/register_citizen/" style="color: var(--primary); font-weight: 600; text-decoration: none;">Register as Citizen</a> or 
-                <a href="/register_volunteer/" style="color: var(--primary); font-weight: 600; text-decoration: none;">Volunteer</a>
-            </p>
         </div>
     </div>
 </div>
