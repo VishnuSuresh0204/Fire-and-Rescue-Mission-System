@@ -1,139 +1,104 @@
 {% extends "base_citizen.html" %}
 
 {% block content %}
-<div class="mb-4">
-    <div class="card border-0 shadow-sm p-4 bg-light" style="border-radius: 16px;">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-            <div>
-                <span class="text-danger fw-bold text-uppercase small tracking-wider"><i class="fas fa-circle-dot me-1 animate-pulse"></i> Citizen Portal</span>
-                <h1 class="fw-extrabold mb-1" style="font-family: 'Outfit', sans-serif;">Welcome, {{ citizen.name }}</h1>
-                <p class="text-muted mb-0"><i class="fas fa-map-marker-alt me-1 text-danger"></i> District: <strong>{{ citizen.district.name }}</strong> | Account Status: <span class="badge bg-success">Active</span></p>
-            </div>
-            <div>
-                <a href="/citizen_report_emergency/" class="btn btn-danger btn-lg px-4 py-3 fw-bold shadow" style="border-radius: 10px; animation: pulse-danger 2s infinite;">
-                    <i class="fas fa-exclamation-triangle me-2"></i> Report Emergency Now
-                </a>
-            </div>
-        </div>
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2 class="page-title">CITIZEN: <span>{{ request.user.citizen.name|upper }}</span></h2>
+        <p class="page-subtitle">Personal Emergency Response Dashboard</p>
     </div>
 </div>
 
 <div class="row g-4 mb-4">
-    <!-- Stat Card: Active Reports -->
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm p-4 bg-gradient text-white h-100" style="border-radius: 16px; background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);">
-            <div class="d-flex justify-content-between align-items-start">
-                <div>
-                    <h5 class="fw-semibold text-white-50 small mb-1">Active Incidents</h5>
-                    <h2 class="display-5 fw-bold mb-0">{{ active_reports }}</h2>
-                </div>
-                <div class="bg-white bg-opacity-20 p-3 rounded-3">
-                    <i class="fas fa-bell fa-lg"></i>
-                </div>
+    <!-- Stat 1 -->
+    <div class="col-md-4">
+        <div class="dashboard-card text-center" style="border-left: 3px solid var(--neon-red);">
+            <div class="stat-icon red">
+                <i class="fas fa-file-invoice"></i>
             </div>
-            <p class="small text-white-50 mt-3 mb-0">Unresolved incident reports under active monitoring.</p>
+            <h1 class="stat-value text-danger" style="text-shadow: 0 0 15px rgba(239,68,68,0.5);">{{ reports_count }}</h1>
+            <h5 class="stat-label">Total Reports Filed</h5>
         </div>
     </div>
-
-    <!-- Quick Action Cards -->
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm p-4 h-100 hover-lift" style="border-radius: 16px;">
-            <div class="icon-wrapper bg-danger bg-opacity-10 text-danger rounded-circle mb-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                <i class="fas fa-list-check"></i>
+    <!-- Stat 2 -->
+    <div class="col-md-4">
+        <div class="dashboard-card text-center" style="border-left: 3px solid var(--neon-orange);">
+            <div class="stat-icon orange">
+                <i class="fas fa-hourglass-half"></i>
             </div>
-            <h4 class="fw-bold mb-2">My Reports</h4>
-            <p class="text-muted small mb-3">View reports you submitted, check assignee details, and monitor rescue statuses.</p>
-            <a href="/citizen_my_reports/" class="btn btn-sm btn-outline-danger mt-auto fw-semibold w-100" style="border-radius: 6px;">Manage Reports</a>
+            <h1 class="stat-value text-warning" style="text-shadow: 0 0 15px rgba(251,146,60,0.5);">{{ pending_reports }}</h1>
+            <h5 class="stat-label">Pending Interventions</h5>
         </div>
     </div>
-
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm p-4 h-100 hover-lift" style="border-radius: 16px;">
-            <div class="icon-wrapper bg-warning bg-opacity-10 text-warning rounded-circle mb-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                <i class="fas fa-map-location-dot"></i>
+    <!-- Stat 3 -->
+    <div class="col-md-4">
+        <div class="dashboard-card text-center" style="border-left: 3px solid var(--neon-cyan);">
+            <div class="stat-icon cyan">
+                <i class="fas fa-check-double"></i>
             </div>
-            <h4 class="fw-bold mb-2">Rescue Centers</h4>
-            <p class="text-muted small mb-3">View all Kerala Fire Station locations and emergency contacts on an interactive map.</p>
-            <a href="/citizen_view_centers_map/" class="btn btn-sm btn-outline-warning mt-auto fw-semibold w-100" style="border-radius: 6px;">Open Map</a>
-        </div>
-    </div>
-
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm p-4 h-100 hover-lift" style="border-radius: 16px;">
-            <div class="icon-wrapper bg-success bg-opacity-10 text-success rounded-circle mb-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                <i class="fas fa-heart-pulse"></i>
-            </div>
-            <h4 class="fw-bold mb-2">Safety Guidelines</h4>
-            <p class="text-muted small mb-3">Read preparedness guides, emergency phone lists, and protocols during natural disasters.</p>
-            <a href="/citizen_view_guidelines/" class="btn btn-sm btn-outline-success mt-auto fw-semibold w-100" style="border-radius: 6px;">Read Guides</a>
+            <h1 class="stat-value" style="color:var(--neon-cyan); text-shadow: 0 0 15px rgba(0,212,255,0.5);">{{ resolved_reports }}</h1>
+            <h5 class="stat-label">Resolved Issues</h5>
         </div>
     </div>
 </div>
 
-<!-- Realtime Alerts Panel -->
-<div class="card border-0 shadow-sm p-4" style="border-radius: 16px;">
-    <h3 class="fw-bold mb-3" style="font-family: 'Outfit', sans-serif;"><i class="fas fa-bullhorn text-danger me-2"></i> Real-time System Updates</h3>
-    <div id="notifications-box">
-        <div class="text-center text-muted py-4">
-            <i class="fas fa-rotate fa-spin fa-2x mb-3 text-muted"></i>
-            <p class="small mb-0">Checking for status updates...</p>
-        </div>
+<div class="row g-4 mb-5">
+    <div class="col-md-6">
+        <a href="/citizen_report_emergency" class="dashboard-card d-block text-decoration-none text-center" style="background: linear-gradient(135deg, rgba(239,68,68,0.1), rgba(20,8,8,0.8));">
+            <i class="fas fa-triangle-exclamation mb-3" style="font-size:3rem; color:var(--neon-red); filter:drop-shadow(0 0 15px rgba(239,68,68,0.6));"></i>
+            <h4 class="fw-bold mb-1 text-main" style="font-family:var(--font-head); letter-spacing:1px;">TRANSMIT EMERGENCY BEACON</h4>
+            <p class="text-muted small mb-0">Immediately alert local rescue operations</p>
+        </a>
+    </div>
+    <div class="col-md-6">
+        <a href="/citizen_view_centers_map" class="dashboard-card d-block text-decoration-none text-center">
+            <i class="fas fa-map-location-dot mb-3" style="font-size:3rem; color:var(--neon-cyan); filter:drop-shadow(0 0 15px rgba(0,212,255,0.5));"></i>
+            <h4 class="fw-bold mb-1 text-main" style="font-family:var(--font-head); letter-spacing:1px;">RESCUE CENTER MAP</h4>
+            <p class="text-muted small mb-0">Locate active dispatch centers near you</p>
+        </a>
     </div>
 </div>
 
-<style>
-    .hover-lift {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .hover-lift:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
-    }
-    @keyframes pulse-danger {
-        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
-        70% { transform: scale(1.03); box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
-        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-    }
-</style>
-
-<script>
-    // Polling function for real-time notification banner updates
-    function checkNotifications() {
-        fetch('/get_notifications/')
-            .then(res => res.json())
-            .then(data => {
-                const box = document.getElementById('notifications-box');
-                if (data.notifications && data.notifications.length > 0) {
-                    box.innerHTML = '';
-                    data.notifications.forEach(n => {
-                        const alertDiv = document.createElement('div');
-                        alertDiv.className = 'alert alert-info border-0 shadow-sm d-flex align-items-center gap-3 p-3 mb-2';
-                        alertDiv.style.borderRadius = '10px';
-                        alertDiv.innerHTML = `
-                            <div class="bg-info bg-opacity-20 text-info rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; flex-shrink: 0;">
-                                <i class="fas fa-circle-info"></i>
-                            </div>
-                            <div class="fw-medium small flex-grow-1">${n.message}</div>
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        `;
-                        box.appendChild(alertDiv);
-                    });
-                } else if (box.querySelector('.fa-spin')) {
-                    box.innerHTML = `
-                        <div class="text-center text-muted py-3">
-                            <i class="fas fa-circle-check text-success fa-2x mb-2"></i>
-                            <p class="small mb-0 text-muted">All clear! No new status notifications.</p>
-                        </div>
-                    `;
-                }
-            })
-            .catch(err => console.error("Error loading notifications:", err));
-    }
+<div class="content-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="page-title mb-0" style="font-size:1.3rem;">
+            <i class="fas fa-satellite-dish me-2" style="color:var(--neon-red);"></i> RECENT TRANSMISSIONS
+        </h4>
+        <a href="/citizen_my_reports" class="btn btn-outline-danger btn-sm">VIEW FULL LOG</a>
+    </div>
     
-    // Check immediately on load and then every 8 seconds
-    document.addEventListener("DOMContentLoaded", () => {
-        checkNotifications();
-        setInterval(checkNotifications, 8000);
-    });
-</script>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in recent %}
+                <tr>
+                    <td>{{ r.reported_at|date:"M d, Y H:i" }}</td>
+                    <td class="fw-semibold text-main">
+                        <i class="fas fa-circle-exclamation text-danger me-2"></i>{{ r.category.name }}
+                    </td>
+                    <td>
+                        {% if r.status == 'Pending' %}
+                            <span class="badge bg-warning">PENDING</span>
+                        {% elif r.status == 'Resolved' %}
+                            <span class="badge bg-success">RESOLVED</span>
+                        {% else %}
+                            <span class="badge bg-info">{{ r.status|upper }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center py-5 text-muted">No emergency transmissions found in your log.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

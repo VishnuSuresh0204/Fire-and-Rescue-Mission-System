@@ -8,45 +8,65 @@
         height: 600px;
         width: 100%;
         border-radius: 16px;
-        border: 2px solid var(--border);
-        box-shadow: var(--shadow-lg);
+        border: 1px solid rgba(0,212,255,0.3);
+        box-shadow: 0 0 30px rgba(0,212,255,0.1);
     }
+    .leaflet-container { background: #0a0404 !important; }
+    .leaflet-popup-content-wrapper {
+        background: rgba(10,4,4,0.95);
+        color: #f1e8e8;
+        border: 1px solid var(--neon-cyan);
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(0,212,255,0.2);
+    }
+    .leaflet-popup-tip { background: rgba(10,4,4,0.95); border: 1px solid var(--neon-cyan); }
     .leaflet-popup-content-title {
-        font-family: 'Outfit', sans-serif;
+        font-family: 'Orbitron', sans-serif;
         font-weight: 700;
-        font-size: 1.05rem;
-        color: var(--danger);
-        margin-bottom: 4px;
+        font-size: 1rem;
+        color: var(--neon-cyan);
+        margin-bottom: 6px;
+        border-bottom: 1px solid rgba(0,212,255,0.3);
+        padding-bottom: 4px;
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h2 class="fw-bold mb-1" style="font-family: 'Outfit', sans-serif;"><i class="fas fa-map-location-dot text-danger me-2"></i> Rescue Centers Map</h2>
-        <p class="text-muted small mb-0">Locate active Fire Stations and Rescue Centers across Kerala on the map.</p>
+<div class="content-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="page-title mb-0" style="font-size:1.5rem;">
+                <i class="fas fa-satellite-dish me-2 text-cyan"></i> TACTICAL MAP
+            </h2>
+            <p class="text-muted mt-1 mb-0" style="font-size:0.85rem;">Live tracking of active rescue centers</p>
+        </div>
+        <a href="/citizen_home" class="btn btn-outline-cyan btn-sm" style="border-color:var(--neon-cyan); color:var(--neon-cyan);">
+            <i class="fas fa-arrow-left me-1"></i> Return
+        </a>
     </div>
-    <a href="/citizen_home/" class="btn btn-outline-secondary btn-sm" style="border-radius: 8px;">
-        <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
-    </a>
-</div>
 
-<div class="card border-0 shadow-sm p-3 mb-4" style="border-radius: 16px;">
-    <div id="map"></div>
+    <div class="position-relative">
+        <div id="map"></div>
+        <div class="position-absolute top-0 end-0 m-3 p-2 rounded" style="background:rgba(0,0,0,0.7); border:1px solid var(--neon-cyan); z-index:1000;">
+            <div class="d-flex align-items-center mb-1">
+                <img src="https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png" style="width:12px; height:20px;" class="me-2">
+                <span class="text-cyan small fw-bold">RESCUE CENTER</span>
+            </div>
+        </div>
+    </div>
 </div>
 
 {{ centers_data|json_script:"centers-data" }}
 
 <script>
 var centers = JSON.parse(document.getElementById('centers-data').textContent);
-var map = L.map('map').setView([10.8505, 76.2711], 7); // Kerala center
+var map = L.map('map').setView([10.8505, 76.2711], 7);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
 
-// Custom red icon for Fire stations
 var fireIcon = L.icon({
     iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
     shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
@@ -66,9 +86,9 @@ centers.forEach(function(c) {
         
         var popupContent = `
             <div class="p-1">
-                <div class="leaflet-popup-content-title"><i class="fas fa-fire-extinguisher me-1"></i> \${c.name}</div>
-                <div class="small text-muted mb-2"><i class="fas fa-phone-alt me-1"></i> <strong>Phone:</strong> \${c.phone}</div>
-                <div class="small text-muted"><i class="fas fa-location-dot me-1"></i> <strong>Address:</strong> \${c.address}</div>
+                <div class="leaflet-popup-content-title"><i class="fas fa-shield-halved me-1"></i> \${c.name.toUpperCase()}</div>
+                <div class="small text-light mb-1" style="font-family:'Space Grotesk',sans-serif;"><i class="fas fa-headset text-danger me-1"></i> COMMS: \${c.phone}</div>
+                <div class="small text-muted" style="font-family:'Space Grotesk',sans-serif;"><i class="fas fa-location-dot text-cyan me-1"></i> LOC: \${c.address}</div>
             </div>
         `;
         
@@ -76,7 +96,6 @@ centers.forEach(function(c) {
     }
 });
 
-// Fit map to markers if we have any
 if (bounds.length > 0) {
     map.fitBounds(bounds, {padding: [50, 50]});
 }
