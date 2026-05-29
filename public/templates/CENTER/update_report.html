@@ -3,57 +3,65 @@
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-8">
-        <div class="card border-0 shadow-lg p-4" style="border-radius: 16px;">
+        <div class="content-card">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="fw-bold mb-0" style="font-family: 'Outfit', sans-serif;">
-                    <i class="fas fa-edit text-primary me-2"></i> Update Report
+                <h2 class="page-title mb-0" style="font-size:1.5rem;">
+                    <i class="fas fa-satellite-dish me-2 text-cyan"></i> MISSION BRIEFING
                 </h2>
-                <a href="/center_view_reports" class="btn btn-outline-secondary">
-                    <i class="fas fa-arrow-left me-1"></i> Back
+                <a href="/center_view_reports" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i> Return
                 </a>
             </div>
 
-            <div class="alert alert-info border-0 shadow-sm mb-4" style="border-radius: 12px; background-color: #e0f2fe;">
-                <h5 class="alert-heading fw-bold text-dark mb-2">{{ report.category.name }} Emergency</h5>
-                <p class="mb-1 text-dark"><strong>Description:</strong> {{ report.description }}</p>
-                <p class="mb-0 text-dark"><strong>Location:</strong> <i class="fas fa-map-marker-alt text-danger me-1"></i>{{ report.location_details }}</p>
+            <div class="alert alert-danger" style="background:rgba(239,68,68,0.05); border:1px solid rgba(239,68,68,0.3); border-radius:12px; margin-bottom:2rem;">
+                <h5 class="fw-bold mb-2 text-main" style="font-family:var(--font-head); letter-spacing:1px;">
+                    <i class="fas fa-triangle-exclamation me-2 text-danger"></i> {{ report.category.name|upper }}
+                </h5>
+                <div class="mb-2" style="font-size:0.9rem;">
+                    <strong class="text-danger" style="font-family:var(--font-head); font-size:0.75rem; letter-spacing:1px;">INTEL:</strong>
+                    <span class="text-main">{{ report.description }}</span>
+                </div>
+                <div style="font-size:0.9rem;">
+                    <strong class="text-danger" style="font-family:var(--font-head); font-size:0.75rem; letter-spacing:1px;">COORDINATES:</strong>
+                    <span class="text-main"><i class="fas fa-location-crosshairs text-cyan mx-1"></i> {{ report.location_details }}</span>
+                </div>
             </div>
 
             <form method="post">
                 {% csrf_token %}
-                <div class="form-group mb-3">
-                    <label class="form-label fw-semibold text-muted mb-1">Assign Rescue Team</label>
-                    <select name="team" class="form-select" style="border-radius: 10px;">
+                <div class="mb-3">
+                    <label class="form-label">Assign Tactical Unit</label>
+                    <select name="team" class="form-select">
                         {% for team in teams %}
                         <option value="{{ team.id }}">{{ team.name }}</option>
                         {% empty %}
-                        <option disabled>No rescue teams available</option>
+                        <option disabled>No combat/rescue units available</option>
                         {% endfor %}
                     </select>
                 </div>
                 
-                <div class="form-group mb-3">
-                    <label class="form-label fw-semibold text-muted mb-1">Update Status</label>
-                    <select name="status" class="form-select" style="border-radius: 10px;">
-                        <option value="Assigned" {% if report.status == 'Assigned' %}selected{% endif %}>Assign to Us</option>
-                        <option value="In Progress" {% if report.status == 'In Progress' %}selected{% endif %}>In Progress</option>
-                        <option value="Resolved" {% if report.status == 'Resolved' %}selected{% endif %}>Resolved</option>
-                        <option value="False Alarm" {% if report.status == 'False Alarm' %}selected{% endif %}>False Alarm</option>
+                <div class="mb-3">
+                    <label class="form-label">Mission Status</label>
+                    <select name="status" class="form-select">
+                        <option value="Assigned" {% if report.status == 'Assigned' %}selected{% endif %}>Unit Dispatched</option>
+                        <option value="In Progress" {% if report.status == 'In Progress' %}selected{% endif %}>Engaging Target/Threat</option>
+                        <option value="Resolved" {% if report.status == 'Resolved' %}selected{% endif %}>Threat Neutralized</option>
+                        <option value="False Alarm" {% if report.status == 'False Alarm' %}selected{% endif %}>Ghost Signal (False Alarm)</option>
                     </select>
                 </div>
 
-                <div class="form-group mb-3">
-                    <label class="form-label fw-semibold text-muted mb-1">Assigned Personnel (Names/IDs)</label>
-                    <textarea name="personnel" class="form-control" rows="3" placeholder="List officers deployed..." style="border-radius: 10px;"></textarea>
+                <div class="mb-3">
+                    <label class="form-label">Deployed Operatives</label>
+                    <textarea name="personnel" class="form-control" rows="2" placeholder="Input operative IDs..."></textarea>
                 </div>
 
-                <div class="form-group mb-4">
-                    <label class="form-label fw-semibold text-muted mb-1">Remarks / Operation Notes</label>
-                    <textarea name="remarks" class="form-control" rows="3" placeholder="Add any updates about the operation..." style="border-radius: 10px;"></textarea>
+                <div class="mb-4">
+                    <label class="form-label">Field Notes / Logs</label>
+                    <textarea name="remarks" class="form-control" rows="3" placeholder="Append mission log..."></textarea>
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold" style="border-radius: 10px;">
-                    Save Updates <i class="fas fa-save ms-2"></i>
+                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold" style="letter-spacing:2px; font-family:var(--font-head);">
+                    <i class="fas fa-satellite-dish me-2"></i> TRANSMIT UPDATES
                 </button>
             </form>
         </div>

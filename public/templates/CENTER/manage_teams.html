@@ -1,0 +1,56 @@
+{% extends "base_center.html" %}
+
+{% block content %}
+<div class="page-header mb-4">
+    <h2 class="page-title">TACTICAL <span>SQUADS</span></h2>
+    <p class="page-subtitle">Configure and monitor field operative units</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="content-card position-sticky" style="top: 100px;">
+            <h5 class="fw-bold mb-4" style="font-family:var(--font-head); letter-spacing:1px; color:var(--text-main);">
+                <i class="fas fa-plus-circle text-cyan me-2"></i> FORM NEW UNIT
+            </h5>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Squad Callsign</label>
+                    <input type="text" name="name" class="form-control" placeholder="e.g. ECHO-7" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Operative Roster</label>
+                    <textarea name="members" class="form-control" rows="4" placeholder="Input operative names/IDs separated by commas" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 fw-bold py-2" style="letter-spacing:1.5px; font-family:var(--font-head);">
+                    INITIALIZE SQUAD
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="row g-3">
+            {% for team in teams %}
+            <div class="col-md-6">
+                <div class="dashboard-card h-100 p-4" style="border-left: 3px solid var(--neon-cyan);">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="fw-bold mb-0 text-main" style="font-family:var(--font-head); letter-spacing:1px;">{{ team.name|upper }}</h5>
+                        <span class="badge bg-dark border border-success text-success">{{ team.status|upper }}</span>
+                    </div>
+                    <div class="text-danger mb-1" style="font-size:0.75rem; font-family:var(--font-head); letter-spacing:1px;">ROSTER:</div>
+                    <p class="text-muted small mb-0">{{ team.members }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="content-card text-center py-5">
+                    <i class="fas fa-users-slash mb-3" style="font-size:3rem; color:var(--text-muted);"></i>
+                    <h5 class="text-muted" style="font-family:var(--font-head);">No tactical squads registered.</h5>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

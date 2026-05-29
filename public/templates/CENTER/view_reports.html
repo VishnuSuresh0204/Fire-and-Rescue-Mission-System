@@ -1,26 +1,26 @@
 {% extends "base_center.html" %}
 
 {% block content %}
-<div class="card border-0 shadow-sm p-4" style="border-radius: 16px;">
+<div class="content-card">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h2 class="fw-bold mb-0" style="font-family: 'Outfit', sans-serif;">
-                <i class="fas fa-clipboard-list text-danger me-2"></i> Emergency Reports
+            <h2 class="page-title mb-0" style="font-size:1.5rem;">
+                <i class="fas fa-clipboard-list me-2 text-danger"></i> TACTICAL REPORTS LOG
             </h2>
-            <p class="text-muted mb-0 mt-1">Reports in {{ center.district.name }} District</p>
+            <p class="text-muted mt-1 mb-0" style="font-size:0.85rem;">Active sector: {{ center.district.name|upper }}</p>
         </div>
-        <a href="/center_home" class="btn btn-outline-secondary">
-            <i class="fas fa-arrow-left me-1"></i> Back
+        <a href="/center_home" class="btn btn-outline-primary btn-sm">
+            <i class="fas fa-arrow-left me-1"></i> Return
         </a>
     </div>
 
     <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead class="table-light">
+        <table class="table align-middle">
+            <thead>
                 <tr>
                     <th>Category</th>
-                    <th>Severity</th>
-                    <th>Location</th>
+                    <th>Threat Level</th>
+                    <th>Coordinates/Location</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -28,37 +28,35 @@
             <tbody>
                 {% for r in reports %}
                 <tr>
-                    <td class="fw-semibold">
-                        <i class="fas fa-exclamation-circle text-danger me-2"></i>{{ r.category.name }}
+                    <td class="fw-semibold text-main">
+                        <i class="fas fa-crosshairs text-danger me-2"></i>{{ r.category.name }}
                     </td>
                     <td>
-                        <span class="badge {% if r.severity == 'Critical' %}bg-danger{% elif r.severity == 'High' %}bg-warning text-dark{% else %}bg-info{% endif %} rounded-pill px-3 py-2">
-                            {{ r.severity }}
+                        <span class="badge {% if r.severity == 'Critical' %}bg-danger{% elif r.severity == 'High' %}bg-warning{% else %}bg-info{% endif %}">
+                            {{ r.severity|upper }}
                         </span>
                     </td>
-                    <td><small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i> {{ r.location_details|truncatechars:30 }}</small></td>
+                    <td>
+                        <small class="text-muted"><i class="fas fa-location-crosshairs me-1" style="color:var(--neon-cyan);"></i> {{ r.location_details|truncatechars:35 }}</small>
+                    </td>
                     <td>
                         {% if r.status == 'Pending' %}
-                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2">Pending</span>
+                            <span class="badge bg-warning">PENDING</span>
                         {% elif r.status == 'Resolved' %}
-                            <span class="badge bg-success rounded-pill px-3 py-2">Resolved</span>
-                        {% elif r.status == 'In Progress' %}
-                            <span class="badge bg-info rounded-pill px-3 py-2">In Progress</span>
-                        {% elif r.status == 'Assigned' %}
-                            <span class="badge bg-primary rounded-pill px-3 py-2">Assigned</span>
+                            <span class="badge bg-success">RESOLVED</span>
                         {% else %}
-                            <span class="badge bg-secondary rounded-pill px-3 py-2">{{ r.status }}</span>
+                            <span class="badge bg-info">{{ r.status|upper }}</span>
                         {% endif %}
                     </td>
                     <td>
-                        <a href="/center_update_report/{{ r.id }}" class="btn btn-sm btn-primary">
-                            <i class="fas fa-edit me-1"></i> Update
+                        <a href="/center_update_report/{{ r.id }}" class="btn btn-sm btn-primary" style="font-size:0.75rem;">
+                            <i class="fas fa-bolt me-1"></i> ENGAGE
                         </a>
                     </td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="5" class="text-center text-muted py-4">No reports assigned to this district yet.</td>
+                    <td colspan="5" class="text-center py-5 text-muted">No emergency beacons active in this sector.</td>
                 </tr>
                 {% endfor %}
             </tbody>
